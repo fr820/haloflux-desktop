@@ -1,5 +1,5 @@
 const defaults = Object.freeze({
-  resolution: '4k', fps: 120, sceneProfile: 'WALLPAPER_MINE', opacity: 0.48,
+  resolution: 'off', fps: 60, sceneProfile: 'WALLPAPER_MINE', opacity: 0.48,
   gradient: true, strength: 1, followCodex: true,
 });
 function check(valid) {

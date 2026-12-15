@@ -158,7 +158,7 @@ function fixture(t, bundle, { failCanvas2D = false } = {}) {
     headCount: () => document.querySelectorAll('#haloflux-bg-canvas').length };
 }
 
-function verifyFallback(f, status, { phase, code }, index = 0) {
+function verifyFallback(f, status, { phase, code, fps = 60 }, index = 0) {
   const from = f.workers[index];
   const to = f.workers[index + 1];
   const { fallbacks } = status.hostDiagnostics;
@@ -168,10 +168,10 @@ function verifyFallback(f, status, { phase, code }, index = 0) {
   assert.equal(status.canvas, 1);
   assert.equal(status.styles, 1);
   assert.equal(f.headCount(), 1);
-  assert.equal(status.fpsLimit, 120);
+  assert.equal(status.fpsLimit, fps);
   assert.equal(status.config.opacity, 0.48);
   assert.deepEqual([...status.pixels], [3840, 2160]);
-  assert.equal(status.dpr, 2);
+  assert.equal(status.dpr, f.window.devicePixelRatio);
   assert.equal(status.diagnostics.blurResolution, 'half');
   assert.deepEqual(from.init.canvas.acquired, ['webgl2']);
   assert.deepEqual(to.init.canvas.acquired, ['2d']);
@@ -223,6 +223,14 @@ for (const [fault, code] of [['shader-compile', 'LAB_SHADER_COMPILE'], ['init-af
     assert.equal(manuallyRetried.hostDiagnostics.fallbacks.length, 1);
   });
 }
+
+test('an explicit 4K/120 selection survives startup fallback on a smaller screen', async t => {
+  const f = fixture(t, await makeReleaseBundle({ fault: 'shader-compile', resolution: '4k', fps: 120 }));
+  f.window.devicePixelRatio = 1;
+  f.bounds.width = 1280;
+  f.bounds.height = 720;
+  verifyFallback(f, await f.mount(), { phase: 'INIT', code: 'LAB_SHADER_COMPILE', fps: 120 });
+});
 
 test('one loss restores in place, duplicate or synthetic loss cannot retire it, and the next real loss falls back frozen', async t => {
   const f = fixture(t, await makeReleaseBundle());

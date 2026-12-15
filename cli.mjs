@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 
-const trusted = 'd31f2d42ec52d3cef514a32f36d13e0ecdc835f2eb8765b5417a43b20910e158';
+const trusted = 'e5d511a8374a696996e8d2b02894c6d67531e1a22681344b4cb88028dab2bbc6';
 const bootstrap = 'b95e011a3fba28885eb22b1936cc8a0ec47bac4c62326d6b71165a568a672a46';
 const help = [
   'HALOFLUX Desktop · Windows x64 · Node 22.4+',

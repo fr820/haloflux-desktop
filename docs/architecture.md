@@ -16,9 +16,9 @@
 
 Run `npm run check`, `npm run build`, `npm test` and `npm run selftest` in order. No dependency install is required. The self-test uses isolated Chrome profiles and dynamic ports. It neither needs a signed-in account nor attaches to a desktop client. Allow about a minute. The isolated host emulates the desktop shell, active thread, manager transport and focus. The renderer, browser callbacks, GPU, subscription logic, readbacks and transaction code are real. A missing graphics extension is reported as untested.
 
-## Preview measurements / 预览版实测
+## Measurements for preview.1 / preview.1 实测
 
-Windows 11 x64 · Node 24.19.0 · Chrome 158.0.8127.109 headless · RTX 5080 · ANGLE D3D11 · 1920×1080 CSS · DPR 2. The default run used a synthetic TOOL_EXEC state. P95/P99/max are Worker draw intervals in milliseconds, using the rAF timestamps of callbacks that actually drew. No samples were discarded.
+Windows 11 x64 · Node 24.19.0 · Chrome 158.0.8127.109 headless · RTX 5080 · ANGLE D3D11 · 1920×1080 CSS · DPR 2. The 4K/120 run used a synthetic TOOL_EXEC state. New installations of preview.2 use adaptive resolution and a 60 FPS cap. P95/P99/max are Worker draw intervals in milliseconds, using the rAF timestamps of callbacks that actually drew. No samples were discarded.
 
 | Mode | Buffer | Seconds | Callback Hz | Draw FPS | P95 | P99 | Max |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -33,6 +33,6 @@ Windows 11 x64 · Node 24.19.0 · Chrome 158.0.8127.109 headless · RTX 5080 · 
 
 No unplanned Worker restarts, fallbacks or context losses were observed. A 91.6 ms frame interval near 228 seconds coincided with a 92.7 ms gap in callback entry times. All 36,007 callbacks in that run drew. The cause of the gap is unknown. A separate fault test exercised WebGL restoration and Canvas2D fallback. All eight modes were also checked at a 3:2 viewport and DPR 1.25, including DOM fullscreen and return. Frequencies other than the measured callback cadence are covered by offline replay. Physical presentation, other GPUs, monitor swaps and a live official-window deployment have not been validated for this release.
 
-在项目根目录依次执行以上四条命令。自测使用独立 Chrome 用户目录和随机端口，约需一分钟，无需登录。真实渲染器接收合成事件，桌面界面与前台焦点由宿主模拟。上表是 Worker 绘制数据，间隔单位为毫秒。默认长测 36,007 个回调均有绘制。约第 228 秒出现一次 91.6 毫秒间隔，同时回调入口相隔 92.7 毫秒，具体原因未明。八档均无意外重启、回退或上下文丢失。另在隔离宿主验证了非 16:9 窗口、全屏切换、上下文恢复与 Canvas2D 回退。其他刷新率采用离线重放。没有验证本发行版在正式客户端的写入、物理呈现、跨屏移动或其他 GPU 表现。
+在项目根目录依次执行以上四条命令。自测使用独立 Chrome 用户目录和随机端口，约需一分钟，无需登录。真实渲染器接收合成事件，桌面界面与前台焦点由宿主模拟。上表是 Worker 绘制数据，间隔单位为毫秒。preview.1 的 4K/120 长测共 36,007 个回调，每次回调都有绘制。preview.2 新安装默认跟随窗口，上限 60 FPS。约第 228 秒出现一次 91.6 毫秒间隔，同时回调入口相隔 92.7 毫秒，具体原因未明。八档均无意外重启、回退或上下文丢失。另在隔离宿主验证了非 16:9 窗口、全屏切换、上下文恢复与 Canvas2D 回退。其他刷新率采用离线重放。没有验证本发行版在正式客户端的写入、物理呈现、跨屏移动或其他 GPU 表现。
 
 完整性入口为 CLI 和输入清单。选项、用户收据与临时状态独立存储，不会在校验过程中重签源码。校验防止误改和过期候选，无法抵御整套工程同时被恶意替换。客户端升级出现未知契约时，请等待已复核版本。前台属性仅用于识别本地会话，六态来自原生事件。完全静默的上游故障可能无法及时发现。

@@ -8,6 +8,7 @@ import {normalize} from '../settings.mjs';
 import {digest,json,root,read} from '../integrity.mjs';
 import {target,recipe,verify} from '../build.mjs';
 import {storage} from '../store.mjs';
+import {manager} from '../controller.mjs';
 import {serve} from '../server.mjs';
 
 function temp(t) {
@@ -15,6 +16,33 @@ function temp(t) {
   t.after(()=>rmSync(dir,{recursive:true,maxRetries:5}));
   return dir;
 }
+test('new and reset settings use adaptive 60 while reopening keeps a saved 4K/120 profile',async t=>{
+  const dir=temp(t);
+  const store=storage(dir);
+  const fresh=store.install().settings;
+  assert.deepEqual(fresh,{resolution:'off',fps:60,sceneProfile:'WALLPAPER_MINE',
+    opacity:0.48,gradient:true,strength:1,followCodex:true});
+  assert.equal(normalize({resolution:'4k'}).fps,60);
+  assert.equal(normalize({fps:120}).resolution,'off');
+  const previous={...fresh,resolution:'4k',fps:120};
+  await store.exclusive((data,ops)=>ops.save({...data,settings:previous}));
+  const reopened=storage(dir);
+  assert.deepEqual(reopened.install().settings,previous);
+  const run=manager({store:reopened,check(){},release:'fixture',ctx:{}});
+  const init=await run('init');
+  assert.deepEqual(init.settings,previous);
+  assert.deepEqual(init.defaults,fresh);
+  for(const settings of [init.settings,init.defaults]){
+    const {config}=await target(settings);
+    assert.equal(config.windowedResolution,settings.resolution);
+    assert.equal(config.fullscreenResolution,settings.resolution);
+    assert.equal(config.maxFps,settings.fps);
+    assert.equal(config.fullscreenMaxFps,settings.fps);
+  }
+  assert.equal((await run('save',{})).code,'SAVED');
+  assert.deepEqual(reopened.load().settings,fresh);
+});
+
 test('atomic persistence, concurrent manager refusal and preservation of unrelated data',async t=>{
   const store=storage(temp(t));
   const first=store.install();
@@ -36,7 +64,7 @@ test('modified settings and receipts are not silently trusted or overwritten', a
   const store=storage(temp(t));
   store.install();
   const changed=json(store.path);
-  changed.data.settings.fps=60;
+  changed.data.settings.fps=120;
   writeFileSync(store.path,JSON.stringify(changed));
   assert.throws(()=>store.load(),{code:'STATE_INTEGRITY'});
   assert.throws(()=>store.install(),{code:'STATE_INTEGRITY'});

@@ -218,7 +218,8 @@ export async function matrix() {
       return item;
     }
     for (const sceneProfile of ['WALLPAPER_MINE','LAB_MINE']) {
-      const item = await select({sceneProfile});
+      // Keep the original 4K/120 visual regression independent of the installation defaults.
+      const item = await select({sceneProfile,resolution:'4k',fps:120});
       const result = await env.exercise(sceneProfile);
       assert.equal(result.worker,item.worker);
       const states = [...new Set(result.receipts.map(x => x.state))];
@@ -231,7 +232,10 @@ export async function matrix() {
     let rapid;
     for (const [resolution, windowPixels, fullPixels] of modes) {
       for (const fps of [120,60]) {
-        const item = await select({resolution,fps});
+        const initial = resolution==='off' && fps===60;
+        const item = await select(initial ? {} : {resolution,fps});
+        assert.equal(item.settings.resolution,resolution);
+        assert.equal(item.settings.fps,fps);
         const time = current.workerTime;
         const windowed = await verifyView(env,item,windowPixels,false,time);
         const timing = await shortRun(env,windowPixels,fps);
@@ -241,7 +245,7 @@ export async function matrix() {
         current = await verifyView(env,item,windowPixels,false,time);
         assert.equal(current.view.dpr,1.25);
         runs.push({resolution, targetFps:fps, dpr:current.view.dpr, window:windowed.buffer, fullscreen:full.buffer, ...timing});
-        if (resolution==='off' && fps===60) {
+        if (initial) {
           await setView(c,1280,960,1.5);
           const resized = await verifyView(env,item,[1920,1440],false,time);
           runs.at(-1).resized = {dpr:resized.view.dpr, window:resized.buffer};

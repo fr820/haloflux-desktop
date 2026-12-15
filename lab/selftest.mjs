@@ -89,7 +89,7 @@ export async function lifecycle(options) {
       await expect('COMMITTED','disable');
       await expect('COMMITTED','rollback');
       await expect('NO_SAME_INSTANCE_HISTORY','rollback');
-      const next=normalize({sceneProfile:'LAB_MINE',resolution:'2.5k',gradient:false});
+      const next=normalize({sceneProfile:'LAB_MINE',resolution:'2.5k',fps:120,gradient:false});
       ctx.fault='trial';
       const rejected=await expect('INJECTED_FAILURE','activate',next);
       assert.equal(rejected.recovery,'VERIFIED');

@@ -62,7 +62,7 @@ test('identity covers render, follow and gradient options while the Worker remai
   assert.equal(baseline.engine, (await assemble({}, latest)).engine);
   for (const change of [
     {strength: 0}, {gradient: false}, {gradient: false, strength: 0.3}, {resolution: '1080p'}, {opacity: 0.2},
-    {fps: 60}, {followCodex: false}, {strength: 0.4}, {sceneProfile: 'LAB_MINE'},
+    {fps: 120}, {followCodex: false}, {strength: 0.4}, {sceneProfile: 'LAB_MINE'},
   ]) {
     const variant = await assemble(change, latest);
     assert.equal(variant.config.gradientStrength, change.gradient === false ? 0 : change.strength ?? 1);
