@@ -1,0 +1,80 @@
+/*
+ * 基于 HALOFLUX 的个人非商业自用修改版，来源：https://github.com/Ryder191/haloflux
+ * HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT), PolyForm Noncommercial 1.0.0.
+ */
+@media (forced-colors: none) {
+  /* HALOFLUX by Ryder191, wallpaper/index.html .stage::after, 46c8a0a5. */
+  #haloflux-bg-host[data-haloflux-scan="1"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px),
+                radial-gradient(ellipse at 40% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  html[data-haloflux-bg] body {
+    background-color: var(--color-surface-canvas, var(--color-surface));
+  }
+
+  html[data-haloflux-bg] body > #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  html[data-haloflux-bg] #root [data-app-shell-frame] {
+    background-image: none !important;
+  }
+
+  html[data-haloflux-bg] #root [data-app-shell-workspace] > .pointer-events-none.absolute.bg-surface {
+    background-color: transparent;
+  }
+
+  html[data-haloflux-bg] #root [data-app-shell-main-surface].bg-surface {
+    background-color: color-mix(in srgb, var(--color-surface) 74%, transparent);
+  }
+
+  html[data-haloflux-bg] #root main[data-app-shell-main-surface] {
+    --app-shell-content-fade: none;
+  }
+
+  /* The translucent main surface already covers the area behind the composer. */
+  html[data-haloflux-bg] #root main[data-app-shell-main-surface] .thread-scroll-container
+    > .pointer-events-none.absolute:has(> [data-thread-scroll-footer]) {
+    background: transparent;
+
+    &::before,
+    &::after {
+      background: transparent;
+    }
+  }
+
+  html[data-haloflux-bg] #root #app-shell-sidebar {
+    background-color: color-mix(in srgb, var(--color-surface-secondary) 80%, transparent);
+  }
+
+  html[data-haloflux-bg][data-theme="dark"] #root [data-app-shell-main-surface].bg-surface,
+  html[data-haloflux-bg][data-theme="dark"] #root #app-shell-sidebar {
+    background-color: transparent;
+  }
+
+  html[data-haloflux-bg] [data-composer-surface-variant] {
+    background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+    backdrop-filter: none;
+  }
+
+  html[data-haloflux-bg] [data-chatgpt-composer][data-composer-placement="home"] [data-composer-surface-variant] {
+    background-color: transparent;
+  }
+
+  html[data-haloflux-bg] [data-chatgpt-composer][data-composer-placement="home"] [data-composer-surface-variant] [data-composer-body] {
+    background-color: color-mix(in srgb, var(--color-surface) 64%, transparent);
+  }
+
+  html[data-haloflux-bg] [data-code-block] {
+    background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  }
+
+  html[data-haloflux-bg] [data-native-menu-surface].bg-surface-elevated-secondary {
+    background-color: color-mix(in srgb, var(--color-surface-elevated-secondary) 88%, transparent);
+  }
+}

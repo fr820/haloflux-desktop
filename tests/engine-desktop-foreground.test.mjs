@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readLocalThread } from '../engine/desktop/foreground.mjs';
+
+test('foreground · require one local page, visible composer and unambiguous local sidebar ID', t => {
+  const saved = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ visibility: 'visible' });
+  t.after(() => {
+    if (saved) globalThis.getComputedStyle = saved;
+    else delete globalThis.getComputedStyle;
+  });
+  const a = '00000000-0000-0000-0000-000000000001', b = '00000000-0000-0000-0000-000000000002';
+  const attrs = { 'data-app-action-sidebar-thread-host-id': 'local', 'data-app-action-sidebar-thread-id': 'local:' + a };
+  const visible = { getClientRects: () => [{}], closest: () => null };
+  const row = { ...visible, getAttribute: name => attrs[name] ?? null };
+  const page = { ...visible, querySelectorAll: () => [visible] };
+  let pages = [page], rows = [row];
+  const read = () => readLocalThread({ querySelectorAll: selector => selector.includes('local-thread') ? pages : rows });
+  assert.equal(read(), a);
+  attrs['data-sidebar-archive-thread-id'] = b;
+  assert.equal(read(), null);
+  attrs['data-app-action-sidebar-thread-id'] = 'local:client-new-thread:' + a;
+  assert.equal(read(), b);
+  delete attrs['data-sidebar-archive-thread-id'];
+  assert.equal(read(), null);
+  attrs['data-app-action-sidebar-thread-id'] = a;
+  attrs['data-app-action-sidebar-thread-host-id'] = 'remote';
+  assert.equal(read(), null);
+  attrs['data-app-action-sidebar-thread-host-id'] = 'local';
+  rows = [row, row];
+  assert.equal(read(), null);
+  rows = [row];
+  pages = [page, page];
+  assert.equal(read(), null);
+  pages = [{ ...page, querySelectorAll: () => [] }];
+  assert.equal(read(), null);
+  pages = [page];
+  rows = [{ ...row, getClientRects: () => [] }];
+  assert.equal(read(), null);
+});

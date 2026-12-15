@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>HALOFLUX Desktop · Codex Edition</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="halo" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="12" stroke-width="2.3"/>
+      <ellipse cx="18" cy="18" rx="18" ry="5" transform="rotate(-33 18 18)" stroke-width="1.8"/>
+      <circle cx="18" cy="18" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5.8a9 9 0 1 0 12 0"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="brand"><svg><use href="#halo"/></svg>HALOFLUX<span>Desktop</span></div>
+    <div class="spacer"></div>
+    <button id="connection" class="plain"><i></i><span id="connected"></span><svg><use href="#chevron"/></svg></button>
+    <button id="language" class="plain">EN</button>
+    <button class="plain" id="aboutButton"><svg><use href="#info"/></svg><span data-en="About">关于</span></button>
+  </header>
+
+  <main>
+    <section class="preview">
+      <div class="row">
+        <h1 data-en="Simulated preview">模拟预览</h1>
+        <button id="cycle" class="plain"><svg><use href="#start"/></svg><span data-en="Play all">轮播</span></button>
+        <button id="toggle" class="plain"><svg><use href="#stop"/></svg><span data-en="Stop preview">取消预览</span></button>
+      </div>
+      <div id="stage">
+        <div id="viewport"></div>
+        <div id="placeholder" role="status"></div>
+        <button id="zoom" title="放大预览" aria-label="放大预览"><svg><use href="#expand"/></svg></button>
+        <span class="simulation" data-en="Simulated preview">模拟预览</span>
+      </div>
+      <div id="states" role="group" aria-label="模拟状态"></div>
+      <dl class="metrics">
+        <div><dt data-en="Buffer">渲染缓冲</dt><dd id="buffer">—</dd></div>
+        <div><dt data-en="Target">目标上限</dt><dd id="target">—</dd></div>
+        <div><dt data-en="Callback">回调频率</dt><dd id="callback">—</dd></div>
+        <div><dt data-en="Draw FPS">实测 Draw FPS</dt><dd id="draw">—</dd></div>
+      </dl>
+      <p id="renderNote"></p>
+    </section>
+
+    <section class="settings">
+      <div class="row">
+        <h2 data-en="Appearance">画面设置</h2>
+        <button id="reset" class="plain"><svg><use href="#undo"/></svg><span data-en="Defaults">恢复默认</span></button>
+      </div>
+      <fieldset id="options" disabled>
+        <label class="row" for="sceneProfile"><span data-en="Preset">预设</span>
+          <select id="sceneProfile"><option>WALLPAPER_MINE</option><option>LAB_MINE</option></select>
+        </label>
+        <label class="row" for="resolution"><span data-en="Resolution">渲染分辨率</span>
+          <select id="resolution">
+            <option value="4k">3840 × 2160</option>
+            <option value="2.5k">2560 × 1440</option>
+            <option value="1080p">1920 × 1080</option>
+            <option value="off" data-en="Window × DPR">跟随窗口与 DPR</option>
+          </select>
+        </label>
+        <div class="row">
+          <span data-en="Draw limit">绘制上限</span>
+          <div class="segments">
+            <label><input type="radio" name="fps" value="60"><span>60 FPS</span></label>
+            <label><input type="radio" name="fps" value="120" checked><span>120 FPS</span></label>
+          </div>
+        </div>
+        <p data-en="Fixed pixels in a window. Full screen fits within the limit. Adaptive mode uses window size and DPR up to 2.">固定档在普通窗口锁定像素，全屏按比例限制上限。自适应档跟随窗口大小，DPR 最高为 2。</p>
+        <hr>
+        <label class="row" for="opacity"><span data-en="Opacity">不透明度</span><output id="alpha" for="opacity">48%</output></label>
+        <input type="range" id="opacity" min="0" max="1" step="0.01" value="0.48">
+        <label class="row" for="gradient"><span data-en="Color gradient">色彩渐变</span><input type="checkbox" role="switch" id="gradient" checked></label>
+        <div id="amount">
+          <label class="row" for="strength"><span data-en="Gradient strength">渐变强度</span><output id="intensity" for="strength">100%</output></label>
+          <input type="range" id="strength" min="0" max="1" step="0.01" value="1">
+        </div>
+        <hr>
+        <label class="row" for="followCodex"><span data-en="Follow Codex">跟随 Codex 状态</span><input type="checkbox" role="switch" id="followCodex" checked></label>
+        <p data-en="Link to the active local thread when enabled. Preview always uses simulated events.">启用后跟随前台本地会话。此处预览始终使用模拟事件。</p>
+      </fieldset>
+      <div class="actions">
+        <button id="cancel" data-en="Discard" disabled>取消更改</button>
+        <button id="save" data-en="Save only" disabled>仅保存</button>
+        <button id="activate" class="primary" disabled><svg><use href="#power"/></svg><span data-en="Apply &amp; enable">应用并启用</span></button>
+      </div>
+    </section>
+
+    <footer>
+      <button id="manage"><span data-en="Connect &amp; restore">连接与恢复</span><svg><use href="#chevron"/></svg></button>
+      <p id="result" role="status"></p>
+    </footer>
+  </main>
+
+  <dialog id="client">
+    <div class="row"><h2 data-en="Connect &amp; restore">连接与恢复</h2><button class="plain dismiss"><svg><use href="#close"/></svg></button></div>
+    <p id="clientState"></p>
+    <button id="doctor" data-en="Run diagnostics">只读诊断</button>
+    <hr>
+    <h3 data-en="1. Start with debugging">1. 启动调试</h3>
+    <p data-en="Fully quit the desktop client and stop other background tools first. The loopback debugging port grants local programs control over the client. Only use it on a trusted computer.">请先完全退出客户端，并停用其他背景守护。调试端口允许本机程序控制客户端，仅在可信电脑使用。</p>
+    <button id="startDebug" data-en="Start client in debug mode">以调试模式启动客户端</button>
+    <h3 data-en="2. Enable the background">2. 启用背景</h3>
+    <p data-en="Open the sidebar and select one local thread. Click Apply &amp; enable in Appearance, then switch back to the client within 17 seconds and stay there for verification. Repeat after a restart or reload.">展开侧栏，选中一个本地会话。回到画面设置点击“应用并启用”，在 17 秒内切回客户端并保持前台，等待验证。重启或重载后请重新启用。</p>
+    <hr>
+    <h3 data-en="Restore or remove">恢复与移除</h3>
+    <p data-en="Undo restores the previous state in this window. Switch back to the client within 17 seconds for undo or disable. To close the debugging port, fully quit the client and start normally. Disable before uninstalling.">撤回可恢复当前窗口上一次操作前的状态。撤回和停用后请在 17 秒内切回客户端。关闭调试端口需完全退出客户端后正常启动。卸载前先停用背景。</p>
+    <div class="actions">
+      <button id="rollback" data-en="Undo last change">撤回上一步</button>
+      <button id="disable" data-en="Disable">停用背景</button>
+      <button id="uninstall" class="danger" data-en="Uninstall">卸载</button>
+    </div>
+    <p id="operation" role="status"></p>
+  </dialog>
+  <dialog id="about">
+    <div class="row"><h2>HALOFLUX Desktop · Codex Edition</h2><button class="plain dismiss"><svg><use href="#close"/></svg></button></div>
+    <p id="version"></p>
+    <p data-en="Unofficial community preview. Not affiliated with OpenAI. Noncommercial use only.">非官方社区预览版，与 OpenAI 无隶属关系。仅限非商业使用。</p>
+    <p>基于 HALOFLUX 修改 · Modified from HALOFLUX<br>HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT)<br>
+      <a href="https://github.com/Ryder191/haloflux" rel="noreferrer noopener" target="_blank">https://github.com/Ryder191/haloflux</a></p>
+    <p>PolyForm Noncommercial 1.0.0</p>
+    <p data-en="In the client, press Ctrl + Alt + Shift + R to start or stop a simulation. The preview on this page runs separately.">在客户端按 Ctrl + Alt + Shift + R 可开始或结束模拟。此设置页的预览独立运行。</p>
+  </dialog>
+</body>
+</html>

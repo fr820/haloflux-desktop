@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "baseline": "26.1209.41427",
+  "entries": [
+    {
+      "profile": {
+        "appVersion": "26.1201.41126",
+        "bootstrap": "/assets/348410.814aad19a5.js",
+        "servicesChunk": 307320,
+        "services": "assets/async/307320.a9436a8f07.js",
+        "consumerChunk": 710843,
+        "consumer": "assets/async/710843.f4148803f3.js",
+        "manager": "GaA7",
+        "scope": "bB0J",
+        "cache": "XQr6"
+      },
+      "fingerprints": {
+        "bootstrap": [
+          275823,
+          "6ead8f2794b1827ecdfe45741e3bd64e64aa83fd7f9d0c119c26105f29badebd"
+        ],
+        "services": [
+          251,
+          "1bb6b2757c054831625f2ade5c8c5e0ed2b441aa7c35b37dbad80a83d81dd836"
+        ],
+        "consumer": [
+          8647205,
+          "fc241d9aa9a1150f67c3e90ed5e6c481e712259e909853f936292a023a5f39ed"
+        ],
+        "host": [
+          2762859,
+          "456e424cd9fd66a37ba1501be80f8e3134d5485d6dec706ec4aaf411b1f6de54"
+        ]
+      },
+      "servicesMode": "dynamic",
+      "scopedCache": true
+    },
+    {
+      "profile": {
+        "appVersion": "26.1209.22210",
+        "bootstrap": "/assets/348410.c259594015.js",
+        "services": "assets/357055.885020c48f.js",
+        "consumerChunk": 448563,
+        "consumer": "assets/async/448563.6989a96064.js",
+        "manager": "GaA7"
+      },
+      "fingerprints": {
+        "bootstrap": [
+          283698,
+          "d2f5aedde2cc4eae0e76bfd961e4f14f2669ef7325ec77b4a7c40726ebef4043"
+        ],
+        "services": [
+          18970,
+          "bad252f5eb42c857089219a6bfc35ee83802dd281c8fc84761500e661c3cc8df"
+        ],
+        "consumer": [
+          8827960,
+          "bf7cfb3c8207847ea787fad3be6cca6a05c66a9b003fecf72bae8a2a0ce5ce3e"
+        ],
+        "host": [
+          2070246,
+          "de9dc92eec829a9571a8d5584a13f64faae52e627e93392810b13df2c6a2b328"
+        ]
+      },
+      "servicesMode": "static",
+      "scopedCache": false
+    },
+    {
+      "profile": {
+        "appVersion": "26.1209.41427",
+        "bootstrap": "/assets/348410.16b721b2ab.js",
+        "services": "assets/357055.246c53b848.js",
+        "consumerChunk": 448563,
+        "consumer": "assets/async/448563.52dbe3f1e8.js",
+        "manager": "GaA7"
+      },
+      "fingerprints": {
+        "bootstrap": [
+          283698,
+          "4ea0ef2c899bc9bc0f0271f1dfa63c3b683e0b744356ba771545707422a6b2a6"
+        ],
+        "services": [
+          18970,
+          "ed032ade6d3312942d73780fa966594dd50d71f8514873ecc6ba8b80c7d51e28"
+        ],
+        "consumer": [
+          8836379,
+          "5319bf61e616563f050bb749352c1cb838e3eb10cd4538a74aa9e0d0f1e29121"
+        ],
+        "host": [
+          2070615,
+          "95cdf41b5536dcfc49a12270a281884327efb2c4f096b17e39e7c2e2c513b81d"
+        ]
+      },
+      "servicesMode": "static",
+      "scopedCache": false,
+      "index": [
+        13511,
+        "ea8168a6c096dd9c7ed59a863669d06dd61540b77075bd284dfe6798f229e746"
+      ],
+      "detached": [
+        3509,
+        "780ae8c04ea21924fd64c3161014019ac7997c2316d533b543fcadcf379cab28"
+      ],
+      "layoutIndex": [
+        10167,
+        "4133e795ea1f312694144698d72f94c78f9864a441040b5c0bc1840d99a9c809"
+      ]
+    }
+  ]
+}
