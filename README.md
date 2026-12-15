@@ -1,6 +1,6 @@
 # HALOFLUX Desktop · Codex Edition
 
-[简体中文](README.zh-CN.md) · **Unofficial community preview** · Windows x64 · [Watch the 27-second demo](docs/demo.mp4)
+[简体中文](README.zh-CN.md) · **Unofficial community preview** · Windows x64 · [Download a preview](https://github.com/fr820/haloflux-desktop/releases)
 
 A live WebGL2 background for Codex Desktop. The halo changes color as your selected local thread moves between reasoning, tools, output and approval. Try every state before connecting a client.
 
@@ -10,12 +10,14 @@ HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT) · https://github.com/Ryder
 
 [PolyForm Noncommercial 1.0.0](LICENSE) · Noncommercial use only. Unaffiliated with OpenAI.
 
-[![Purple reasoning halo in the local simulator](docs/cover.jpg)](docs/demo.mp4)
+https://github.com/user-attachments/assets/8751fc87-6d1f-47fd-a4e7-eb573b56889f
+
+27-second simulated preview · [Download the original 1080p video](https://raw.githubusercontent.com/fr820/haloflux-desktop/dbc5b54a40b0fceb6455338bdf381f83e9714c9d/docs/demo.mp4) · [Demo notes](docs/demo.md)
 
 ## Quick start
 
 1. Install [Node.js 22.4+ x64](https://nodejs.org/) and [Chrome x64](https://www.google.com/chrome/) for all users under Program Files. Use Windows x64 with hardware acceleration. For live mode, install the signed [Codex Desktop app](https://learn.chatgpt.com/docs/windows/windows-app) from the Microsoft Store. No npm packages, administrator privileges or API keys are required.
-2. Download the repository ZIP and extract it, or run `git clone https://github.com/fr820/haloflux-desktop.git`. Double-click **HALOFLUX.cmd** in the extracted folder. Choose **EN** for English. Keep the console open. Try the state buttons or **Play all**. The local preview uses synthetic events even when following is enabled. **Save only** persists preferences without changing a client.
+2. Download and extract the [Windows x64 ZIP](https://github.com/fr820/haloflux-desktop/releases/download/v0.1.0-preview.1/HALOFLUX-Desktop-v0.1.0-preview.1-Windows-x64.zip), or run `git clone --depth 1 --branch v0.1.0-preview.1 https://github.com/fr820/haloflux-desktop.git`. Double-click **HALOFLUX.cmd** in the extracted folder. Choose **EN** for English. Keep the console open. Try the state buttons or **Play all**. The local preview uses synthetic events even when following is enabled. **Save only** persists preferences without changing a client.
 3. To go live, first disable any other background controller and fully quit the client yourself. In **Connect & restore**, choose **Start client in debug mode**. Open the sidebar and select one local thread. Choose **Apply & enable** and return to the single client window within 17 seconds. Keep it visible until verification completes. Check **Run diagnostics** for the result.
 
 **Debugging gives local programs control of your signed-in client.** Only use it on a trusted machine. Never forward port 9222. Disabling the background, closing settings or uninstalling can leave debugging active. Fully quit the client and launch it normally to close the port. This tool never forces a quit or changes the app package, sign-in, startup tasks, execution policy or display mode.

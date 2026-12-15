@@ -1,6 +1,6 @@
 # HALOFLUX Desktop · Codex Edition
 
-[English](README.md) · **非官方社区预览版** · Windows x64 · [观看 27 秒演示](docs/demo.mp4)
+[English](README.md) · **非官方社区预览版** · Windows x64 · [下载预览版](https://github.com/fr820/haloflux-desktop/releases)
 
 为 Codex Desktop 添加实时 WebGL2 背景。选中的本地会话进入思考、工具执行、输出或等待审批时，光环随之变色。可以先在独立预览里试遍全部状态。
 
@@ -10,12 +10,14 @@ HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT) · https://github.com/Ryder
 
 采用 [PolyForm Noncommercial 1.0.0](LICENSE)，仅限非商业使用。与 OpenAI 无隶属关系。
 
-[![本地模拟预览中的紫色思考光环](docs/cover.jpg)](docs/demo.mp4)
+https://github.com/user-attachments/assets/8751fc87-6d1f-47fd-a4e7-eb573b56889f
+
+27 秒模拟演示 · [下载 1080p 原片](https://raw.githubusercontent.com/fr820/haloflux-desktop/dbc5b54a40b0fceb6455338bdf381f83e9714c9d/docs/demo.mp4) · [演示说明](docs/demo.md)
 
 ## 快速开始
 
 1. 使用支持硬件加速的 Windows x64 电脑，安装 [Node.js 22.4+ x64](https://nodejs.org/) 和位于 Program Files 的[全用户版 Chrome x64](https://www.google.com/chrome/)。真实联动需要 Microsoft Store 签名版 [Codex Desktop](https://learn.chatgpt.com/docs/windows/windows-app)。本工具无需安装 npm 包、管理员权限或 API 密钥。
-2. 下载仓库 ZIP 并解压，或执行 `git clone https://github.com/fr820/haloflux-desktop.git`。双击 **HALOFLUX.cmd**，保留控制台窗口。点击状态或“轮播”即可预览。此页始终使用合成事件。“仅保存”不会改动客户端。
+2. 下载 [Windows x64 ZIP](https://github.com/fr820/haloflux-desktop/releases/download/v0.1.0-preview.1/HALOFLUX-Desktop-v0.1.0-preview.1-Windows-x64.zip) 并解压，或执行 `git clone --depth 1 --branch v0.1.0-preview.1 https://github.com/fr820/haloflux-desktop.git`。双击 **HALOFLUX.cmd**，保留控制台窗口。点击状态或“轮播”即可预览。此页始终使用合成事件。“仅保存”不会改动客户端。
 3. 要启用真实联动，先自行停用其他背景守护并完全退出客户端。在“连接与恢复”中选择“以调试模式启动客户端”。展开侧栏并选中一个本地会话。点“应用并启用”，17 秒内切回唯一的客户端主窗口，保持可见直到验证完成。用“只读诊断”核对结果。
 
 **调试端口允许本机程序控制已登录的客户端。** 请只在可信电脑使用，切勿转发 9222。停用背景、关闭设置页或卸载工具后，调试端口可能仍在监听。请完全退出客户端再正常启动。工具不会强制关闭程序、修改应用包、登录态、自启、执行策略或 Windows 显示模式。
